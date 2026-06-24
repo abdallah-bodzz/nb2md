@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nb2md"
+version = "1.0.0"
+description = "Convert Jupyter notebooks to lean Markdown for AI consumption"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Abdallah A Kahmes", email = "xabdallahxabdallahx@gmail.com"}
+]
+keywords = ["jupyter", "notebook", "markdown", "llm", "ai", "conversion"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+requires-python = ">=3.8"
+dependencies = []  # zero dependencies — stdlib only
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.scripts]
+nb2md = "nb2md.cli:main"
+
+[project.urls]
+"Homepage"    = "https://github.com/abdallah-bodzz/nb2md"
+"Bug Reports" = "https://github.com/abdallah-bodzz/nb2md/issues"
+"Source"      = "https://github.com/abdallah-bodzz/nb2md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts   = "-v"
+
+[tool.coverage.run]
+source = ["nb2md"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "if __name__ == .__main__.:",
+    "pragma: no cover",
+]
